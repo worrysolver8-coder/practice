@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>作業会 — シンプルテンプレ</title>
+  <meta name="description" content="集中して手を動かす2時間。持ち寄って、黙々と、少し共有。">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #f7f7f5;         /* 落ち着いた薄いグレージュ */
+      --fg: #1a1c1d;         /* 少し柔らかい墨色 */
+      --muted: #6b7280;      /* 低彩度のグレー */
+      --line: #e7e5e4;       /* 温度感のある線色 */
+      --accent: #44627a;     /* くすみブルーグレー */
+      --accent-ink: #ffffff; /* アクセント上の文字色 */
+      --card: #fbfbfa;       /* わずかに温かい面色 */
+      --radius: 12px;
+      --wrap: 1040px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1316;       /* 深めの青墨 */
+        --fg: #e6edf3;       /* 柔らかい前景 */
+        --muted: #9aa6b2;    /* 低コントラスト */
+        --line: #1f2a33;     /* 控えめな境界線 */
+        --card: #131a1f;     /* 落ち着いた面色 */
+        --accent: #6b8ba3;   /* くすみアクセント */
+        --accent-ink: #0c1318;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in oklab, var(--bg) 92%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { font-weight: 700; letter-spacing: .2px; }
+    .nav a { color: var(--muted); margin-left: 14px; font-size: 14px; }
+    .nav a:hover { color: var(--fg); text-decoration: none; }
+
+    .hero { padding: 56px 0 26px; }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 0 0 18px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); color: var(--fg); background: var(--card); font-weight: 600; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+    .btn:hover { background: color-mix(in oklab, var(--card) 88%, var(--fg)); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { filter: brightness(0.95); }
+
+    section { padding: 34px 0; }
+    section h2 { font-size: clamp(20px, 2.6vw, 28px); margin: 0 0 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+    .grid { display: grid; gap: 12px; }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .muted { color: var(--muted); }
+
+    label { display: block; font-size: 14px; }
+    input, select, textarea { width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+    textarea { resize: vertical; }
+
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); text-align: center; margin-top: 20px; }
+
+    @media (max-width: 900px) {
+      .cols-2, .cols-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script>
+    // 最小限のフォーム送信デモ（実運用では置き換えてください）
+    function handleEntrySubmit(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const data = new FormData(form);
+      const name = data.get('name') || '参加者さま';
+      alert(`${name}、お申込みありがとうございます！`);
+      form.reset();
+    }
+  </script>
+  <noscript>JavaScriptが無効です。フォーム送信はデモ表示のみです。</noscript>
+  <style media="print">
+    header, .hero .row a.btn { display: none !important; }
+  </style>
+  </head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">作業会</div>
+      <nav>
+        <a href="#about">概要</a>
+        <a href="#schedule">時間割</a>
+        <a href="#venue">会場</a>
+        <a href="#entry">参加</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">作業会 — シンプルテンプレ</h1>
+      <p class="lead">静かに手を動かし、各自のペースで集中する2時間。終わりにささやかに共有します。</p>
+      <div class="row">
+        <a class="btn primary" href="#entry">参加申し込み</a>
+        <a class="btn" href="#about">イベント詳細を見る</a>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">イベント概要</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <p class="muted">このテンプレートは、必要最低限のセクションとスタイルのみを含む軽量版です。文言や色は自由に差し替えてご利用ください。</p>
+          <ul class="muted">
+            <li>対象: 学習/開発/読書など集中作業</li>
+            <li>形式: 静かに作業 + はじめ/おわりの一言共有</li>
+            <li>出入り自由・オンライン併用可</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div>日時: 毎週 水曜 19:30–21:30（例）</div>
+          <div>場所: 渋谷 または オンライン</div>
+          <div>定員: 現地 15名 / オンライン 無制限</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">時間割（目安）</h2>
+      <div class="card">
+        <ol class="muted" style="margin:0; padding-left: 18px;">
+          <li>19:30 キックオフ・今日のゴール共有</li>
+          <li>19:40 集中タイム（前半）</li>
+          <li>20:20 休憩・ミニ交流</li>
+          <li>20:30 集中タイム（後半）</li>
+          <li>21:20 成果共有・クロージング</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="venue" aria-labelledby="venue-title">
+      <h2 id="venue-title">会場</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <div>現地: Creative Base SHIBUYA（例）</div>
+          <div>設備: Wi‑Fi / 電源 / 飲み物</div>
+          <div>オンライン: 申込後にURL送付</div>
+        </div>
+        <div class="card" style="min-height:160px; display:grid; place-items:center;" aria-hidden="true">
+          地図や写真のプレースホルダー
+        </div>
+      </div>
+    </section>
+
+    <section id="entry" aria-labelledby="entry-title">
+      <h2 id="entry-title">参加申し込み</h2>
+      <form class="card" onsubmit="handleEntrySubmit(event)">
+        <div class="grid cols-2">
+          <p style="grid-column:1/-1; margin:0 0 8px" class="muted">下記フォームはデモです。実運用の送信先に置き換えてください。</p>
+
+          <label for="name">お名前
+            <input id="name" name="name" placeholder="山田 太郎" required>
+          </label>
+          <label for="email">メール
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </label>
+
+          <label for="mode" style="grid-column:1/-1">参加形態
+            <select id="mode" name="mode">
+              <option value="onsite">現地参加</option>
+              <option value="online">オンライン参加</option>
+            </select>
+          </label>
+
+          <label for="note" style="grid-column:1/-1">一言（任意）
+            <textarea id="note" name="note" rows="3" placeholder="今日やることや関心テーマなど"></textarea>
+          </label>
+
+          <div class="row" style="grid-column:1/-1; margin-top: 6px;">
+            <button class="btn primary" type="submit">申し込む</button>
+            <a class="btn" href="mailto:contact@example.com">問い合わせ</a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © 作業会 — Simple Template
+  </footer>
+</body>
+</html>
